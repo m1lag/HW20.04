@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Пошук контакту</h2>
+
+<form method="GET">
+    <input name="q" placeholder="Введіть ім'я або номер" value="{{ query }}">
+    <button type="submit">Пошук</button>
+</form>
+
+<hr>
+
+{% if results %}
+<table>
+    <tr>
+        <th>Ім'я</th>
+        <th>Телефон</th>
+        <th>Email</th>
+    </tr>
+
+    {% for c in results %}
+    <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.phone }}</td>
+        <td>{{ c.email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Нічого не знайдено.</p>
+{% endif %}
+
+{% endblock %}
